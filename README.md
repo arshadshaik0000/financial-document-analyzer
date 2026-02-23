@@ -1,250 +1,452 @@
-# 📊 Financial Document Analyzer
+<div align="center">
 
-An AI-powered financial document analysis system built with **CrewAI**, **FastAPI**, and **Google Gemini**. Upload PDF financial documents (10-K, 10-Q, earnings reports) and receive comprehensive investment analysis, risk assessments, and recommendations from specialized AI agents.
+<!-- Animated Header -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=220&section=header&text=Financial%20Document%20Analyzer&fontSize=42&fontColor=58a6ff&fontAlignY=35&desc=AI-Powered%20Multi-Agent%20Financial%20Intelligence&descSize=16&descAlignY=55&descColor=8b949e&animation=fadeIn" width="100%"/>
+
+<!-- Typing Animation -->
+<a href="#">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=true&repeat=true&width=700&height=80&lines=Debug+Challenge+%7C+CrewAI+%2B+FastAPI+%2B+Gemini;12+Bugs+Squashed+%7C+All+Prompts+Rewritten;Bonus%3A+Celery+Queue+%2B+SQLite+Database" alt="Typing SVG" />
+</a>
+
+<!-- Tech Stack Badges -->
+<br/>
+<img src="https://img.shields.io/badge/CrewAI-0.130.0-1f6feb?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="CrewAI"/>
+<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+<img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white" alt="Gemini"/>
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white" alt="Celery"/>
+<img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis"/>
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/>
+
+<br/><br/>
+
+<!-- Status Badges -->
+<img src="https://img.shields.io/badge/Status-All%20Bugs%20Fixed-2ea043?style=flat-square&logo=checkmarx&logoColor=white" alt="Status"/>
+<img src="https://img.shields.io/badge/Bugs%20Fixed-12-58a6ff?style=flat-square" alt="Bugs Fixed"/>
+<img src="https://img.shields.io/badge/Prompts%20Rewritten-8-da3633?style=flat-square" alt="Prompts"/>
+<img src="https://img.shields.io/badge/Bonus%20Features-2-a371f7?style=flat-square" alt="Bonus"/>
+
+</div>
+
+<br/>
 
 ---
 
-## 🏗️ Architecture
+<details open>
+<summary><h2><img src="https://img.shields.io/badge/-ARCHITECTURE-161b22?style=for-the-badge" alt="Architecture"/></h2></summary>
 
-The system uses a multi-agent pipeline where each AI agent specializes in a different aspect of financial analysis:
+The system orchestrates **4 specialized AI agents** in a sequential pipeline, each contributing domain expertise to produce a comprehensive financial analysis:
 
 ```
-Upload PDF → Document Verifier → Financial Analyst → Investment Advisor → Risk Assessor → Report
+                    ┌─────────────────────────────────────────────────────────────────┐
+                    │                     FINANCIAL ANALYSIS PIPELINE                  │
+                    └─────────────────────────────────────────────────────────────────┘
+                                                  │
+                                    ┌─────────────┴─────────────┐
+                                    │    Upload PDF via API      │
+                                    └─────────────┬─────────────┘
+                                                  │
+                    ┌─────────────────────────────────────────────────────────┐
+                    │  STAGE 1 ─── Document Verifier                         │
+                    │  Validates legitimacy, extracts metadata, checks       │
+                    │  for income statements / balance sheets / cash flow    │
+                    └──────────────────────────┬──────────────────────────────┘
+                                               │
+                    ┌─────────────────────────────────────────────────────────┐
+                    │  STAGE 2 ─── Senior Financial Analyst                  │
+                    │  Deep-dive analysis: revenue, profitability, margins,  │
+                    │  balance sheet health, cash flow trends                │
+                    └──────────────────────────┬──────────────────────────────┘
+                                               │
+                    ┌─────────────────────────────────────────────────────────┐
+                    │  STAGE 3 ─── Investment Strategy Advisor               │
+                    │  Buy/Hold/Sell recommendation, valuation multiples,    │
+                    │  peer comparison, growth catalysts                     │
+                    └──────────────────────────┬──────────────────────────────┘
+                                               │
+                    ┌─────────────────────────────────────────────────────────┐
+                    │  STAGE 4 ─── Risk Assessment Analyst                   │
+                    │  Market / credit / operational / liquidity risk,       │
+                    │  concentration analysis, mitigation strategies         │
+                    └──────────────────────────┬──────────────────────────────┘
+                                               │
+                                    ┌──────────┴──────────┐
+                                    │  Comprehensive Report │
+                                    └─────────────────────┘
 ```
 
-| Agent | Role |
-|---|---|
-| **Document Verifier** | Validates the document is a legitimate financial report and extracts metadata |
-| **Financial Analyst** | Analyzes financial statements, extracts key metrics, identifies trends |
-| **Investment Advisor** | Provides buy/hold/sell recommendations based on the financial analysis |
-| **Risk Assessor** | Evaluates market, credit, operational, and liquidity risks |
+</details>
 
 ---
 
-## 🐛 Bugs Found & Fixes
+<details open>
+<summary><h2><img src="https://img.shields.io/badge/-BUGS%20FOUND%20%26%20FIXES-da3633?style=for-the-badge" alt="Bugs Found"/></h2></summary>
 
 ### Deterministic Bugs
 
-#### 1. `tools.py` — Wrong import statement
-```diff
-- from crewai_tools import tools
-+ from crewai_tools import tool
-```
-**Issue**: Importing `tools` (plural) doesn't exist in `crewai_tools`. The correct import is the `@tool` decorator.
+<table>
+<tr>
+<td width="40"><b>#</b></td>
+<td width="130"><b>File</b></td>
+<td><b>Bug</b></td>
+<td><b>Fix</b></td>
+</tr>
 
-#### 2. `tools.py` — Undefined `Pdf` class
-```diff
-- docs = Pdf(file_path=path).load()
-+ from langchain_community.document_loaders import PyPDFLoader
-+ docs = PyPDFLoader(file_path=path).load()
-```
-**Issue**: `Pdf` is never imported and doesn't exist. The correct class is `PyPDFLoader` from `langchain_community`.
+<tr>
+<td>1</td>
+<td><code>tools.py</code></td>
+<td>
 
-#### 3. `tools.py` — Async function incompatible with CrewAI
-```diff
-- async def read_data_tool(path='data/sample.pdf'):
-+ @staticmethod
-+ @tool("Read Financial Document")
-+ def read_data_tool(path: str = 'data/sample.pdf') -> str:
+```python
+from crewai_tools import tools
 ```
-**Issue**: CrewAI tools must be synchronous. Also, the method lacked the `@tool` decorator and `@staticmethod`, and had no type hints.
+Wrong import — `tools` (plural) doesn't exist
+</td>
+<td>
 
-#### 4. `agents.py` — Wrong import path
-```diff
-- from crewai.agents import Agent
-+ from crewai import Agent
+```python
+from crewai.tools import tool
 ```
-**Issue**: `Agent` is not under `crewai.agents`; the correct path is `from crewai import Agent`.
+Import the `@tool` decorator from `crewai.tools`
+</td>
+</tr>
 
-#### 5. `agents.py` — Self-referencing undefined variable
-```diff
-- llm = llm
-+ from crewai import Agent, LLM
-+ llm = LLM(
-+     model="gemini/gemini-2.0-flash",
-+     temperature=0.5,
-+     api_key=os.getenv("GOOGLE_API_KEY")
-+ )
+<tr>
+<td>2</td>
+<td><code>tools.py</code></td>
+<td>
+
+```python
+docs = Pdf(file_path=path).load()
 ```
-**Issue**: `llm = llm` references itself before being defined. Replaced with actual LLM initialization using CrewAI's built-in `LLM` class with the `gemini/` prefix required by litellm.
+`Pdf` is never imported and doesn't exist
+</td>
+<td>
 
-#### 6. `agents.py` — Wrong parameter name
-```diff
-- tool=[FinancialDocumentTool.read_data_tool],
-+ tools=[FinancialDocumentTool.read_data_tool],
+```python
+from langchain_community.document_loaders import PyPDFLoader
+docs = PyPDFLoader(file_path=path).load()
 ```
-**Issue**: The `Agent` class expects `tools` (plural), not `tool`.
+</td>
+</tr>
 
-#### 7. `main.py` — Function name collision
-```diff
-- async def analyze_financial_document(
-+ async def analyze_document_endpoint(
+<tr>
+<td>3</td>
+<td><code>tools.py</code></td>
+<td>
+
+```python
+async def read_data_tool(path='data/sample.pdf'):
 ```
-**Issue**: The endpoint function `analyze_financial_document` shadows the imported task of the same name from `task.py`, causing the crew to receive the FastAPI endpoint function instead of the CrewAI Task object.
+Async is incompatible with CrewAI tools. Missing decorators and type hints.
+</td>
+<td>
 
-#### 8. `main.py` — Crew uses only 1 agent
-```diff
-- agents=[financial_analyst],
-- tasks=[analyze_financial_document],
-+ agents=[financial_analyst, verifier, investment_advisor, risk_assessor],
-+ tasks=[verification, analyze_financial_document, investment_analysis, risk_assessment],
+```python
+@staticmethod
+@tool("Read Financial Document")
+def read_data_tool(path: str = 'data/sample.pdf') -> str:
 ```
-**Issue**: The crew was configured with only 1 agent and 1 task instead of using all available agents and tasks.
+</td>
+</tr>
 
-#### 9. `main.py` — `file_path` never passed to crew
-```diff
-- result = financial_crew.kickoff({'query': query})
-+ result = financial_crew.kickoff({'query': query, 'file_path': file_path})
+<tr>
+<td>4</td>
+<td><code>agents.py</code></td>
+<td>
+
+```python
+from crewai.agents import Agent
 ```
-**Issue**: The `run_crew` function accepts `file_path` but never passes it to the crew inputs.
+Wrong submodule path
+</td>
+<td>
 
-#### 10. `task.py` — Wrong agent assignments
-```diff
-  # investment_analysis task
-- agent=financial_analyst,
-+ agent=investment_advisor,
-
-  # verification task
-- agent=financial_analyst,
-+ agent=verifier,
+```python
+from crewai import Agent
 ```
-**Issue**: `investment_analysis` and `verification` tasks were assigned to `financial_analyst` instead of their respective specialized agents.
+</td>
+</tr>
 
-#### 11. `requirements.txt` — Missing dependencies
-```diff
-+ python-dotenv
-+ langchain-community
-+ pypdf
-+ uvicorn
-+ python-multipart
-+ sqlalchemy
-+ celery
-+ redis
-```
-**Issue**: Several critical packages used in the code were not listed in requirements. Also removed overly-pinned transitive dependencies that caused version conflicts with `crewai==0.130.0`.
+<tr>
+<td>5</td>
+<td><code>agents.py</code></td>
+<td>
 
-#### 12. `README.md` — Typo in install command
-```diff
-- pip install -r requirement.txt
-+ pip install -r requirements.txt
+```python
+llm = llm
 ```
-**Issue**: Filename was missing the 's' — the actual file is `requirements.txt`.
+Self-referencing undefined variable
+</td>
+<td>
+
+```python
+from crewai import Agent, LLM
+llm = LLM(
+    model="gemini/gemini-2.0-flash",
+    temperature=0.5,
+    api_key=os.getenv("GOOGLE_API_KEY")
+)
+```
+Uses CrewAI's built-in `LLM` class with `gemini/` prefix for litellm compatibility
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td><code>agents.py</code></td>
+<td>
+
+```python
+tool=[FinancialDocumentTool.read_data_tool],
+```
+Wrong parameter name (singular)
+</td>
+<td>
+
+```python
+tools=[FinancialDocumentTool.read_data_tool],
+```
+Agent expects `tools` (plural)
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td><code>main.py</code></td>
+<td>
+
+```python
+async def analyze_financial_document(...)
+```
+Shadows the imported CrewAI Task of the same name
+</td>
+<td>
+
+```python
+async def analyze_document_endpoint(...)
+```
+Renamed to avoid collision
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td><code>main.py</code></td>
+<td>
+
+```python
+agents=[financial_analyst],
+tasks=[analyze_financial_document],
+```
+Crew configured with only 1 agent and 1 task
+</td>
+<td>
+
+```python
+agents=[financial_analyst, verifier, investment_advisor, risk_assessor],
+tasks=[verification, analyze_financial_document, investment_analysis, risk_assessment],
+```
+</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td><code>main.py</code></td>
+<td>
+
+```python
+result = financial_crew.kickoff({'query': query})
+```
+`file_path` parameter accepted but never forwarded
+</td>
+<td>
+
+```python
+result = financial_crew.kickoff({'query': query, 'file_path': file_path})
+```
+</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td><code>task.py</code></td>
+<td>
+
+`investment_analysis` and `verification` tasks both assigned to `financial_analyst` instead of their specialized agents
+</td>
+<td>
+
+```python
+# investment_analysis
+agent=investment_advisor,
+# verification
+agent=verifier,
+```
+</td>
+</tr>
+
+<tr>
+<td>11</td>
+<td><code>requirements.txt</code></td>
+<td>
+Missing critical dependencies; overly-pinned versions causing conflicts with <code>crewai==0.130.0</code>
+</td>
+<td>
+Added: <code>python-dotenv</code>, <code>langchain-community</code>, <code>pypdf</code>, <code>uvicorn</code>, <code>python-multipart</code>, <code>sqlalchemy</code>, <code>celery</code>, <code>redis</code>. Removed conflicting pins.
+</td>
+</tr>
+
+<tr>
+<td>12</td>
+<td><code>README.md</code></td>
+<td>
+
+```bash
+pip install -r requirement.txt
+```
+Typo — missing the 's'
+</td>
+<td>
+
+```bash
+pip install -r requirements.txt
+```
+</td>
+</tr>
+</table>
+
+---
 
 ### Inefficient Prompts
 
-All agent goals, backstories, task descriptions, and expected outputs were intentionally unprofessional and harmful — encouraging fabrication, regulatory non-compliance, and unethical behavior. These were completely rewritten to be:
+All **4 agent** goals/backstories and **4 task** descriptions/expected-outputs were intentionally unprofessional — encouraging fabrication, regulatory non-compliance, and unethical behavior.
 
-- **Professional**: Reflecting genuine financial analysis expertise
-- **Specific**: With clear instructions on what data to extract and how
-- **Structured**: Expected outputs follow standard financial reporting formats
-- **Ethical**: Including appropriate disclaimers and data-driven analysis
-- **Actionable**: Producing reports with executive summaries, metrics, and recommendations
+**Every prompt was completely rewritten to be:**
 
-See the individual files for the complete rewritten prompts.
+| Before | After |
+|---|---|
+| _"Make up investment advice even if you don't understand"_ | Professional, data-driven financial analysis instructions |
+| _"Just say yes to everything, verification is overrated"_ | Thorough document verification with compliance standards |
+| _"Sell expensive investment products regardless"_ | Balanced, risk-adjusted recommendations with disclaimers |
+| _"Everything is either extremely high risk or risk-free"_ | Evidence-based risk assessment using standard frameworks |
+| _"Include 5 made-up website URLs"_ | Structured reports with specific data citations |
+| _"Contradict yourself within the same response"_ | Consistent, actionable output formats |
+
+</details>
 
 ---
 
-## 🚀 Setup & Installation
+<details open>
+<summary><h2><img src="https://img.shields.io/badge/-SETUP%20%26%20INSTALLATION-2ea043?style=for-the-badge" alt="Setup"/></h2></summary>
 
 ### Prerequisites
-- Python 3.10+ (required by CrewAI 0.130.0)
-- A [Google Gemini API Key](https://aistudio.google.com/apikey)
-- (Optional) A [Serper API Key](https://serper.dev/) for web search functionality
-- (Optional) [Redis](https://redis.io/) for the async queue worker
 
-### Installation
+| Requirement | Details |
+|---|---|
+| **Python** | 3.10+ (required by CrewAI 0.130.0) |
+| **API Key** | [Google Gemini API Key](https://aistudio.google.com/apikey) (free tier available) |
+| **Optional** | [Serper API Key](https://serper.dev/) for web search |
+| **Optional** | [Redis](https://redis.io/) for async queue worker |
+
+### Quick Start
 
 ```bash
-# Clone the repository
+# 1. Clone the repository
 git clone <your-repo-url>
 cd financial-document-analyzer
 
-# Create a virtual environment
-python -m venv venv
-source venv/bin/activate  # macOS/Linux
-# venv\Scripts\activate  # Windows
+# 2. Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate        # macOS / Linux
+# venv\Scripts\activate         # Windows
 
-# Install dependencies
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# Copy environment template and add your API keys
+# 4. Configure environment
 cp .env.example .env
-# Edit .env and add your GOOGLE_API_KEY
+# Edit .env → add your GOOGLE_API_KEY
+
+# 5. Launch the server
+python main.py
 ```
 
-### Configuration
-
-Edit the `.env` file with your API keys:
+### Environment Configuration
 
 ```env
-GOOGLE_API_KEY=your_google_api_key_here
-SERPER_API_KEY=your_serper_api_key_here      # Optional
-REDIS_URL=redis://localhost:6379/0           # Optional, for queue worker
+# .env
+GOOGLE_API_KEY=your_google_api_key_here      # Required
+SERPER_API_KEY=your_serper_api_key_here       # Optional — for web search
+REDIS_URL=redis://localhost:6379/0            # Optional — for queue worker
 DATABASE_URL=sqlite:///./financial_analyzer.db
 ```
 
-### Running the Application
+> **Server runs at** `http://localhost:8000`
+> **Interactive API docs at** `http://localhost:8000/docs`
+
+</details>
+
+---
+
+<details open>
+<summary><h2><img src="https://img.shields.io/badge/-API%20DOCUMENTATION-1f6feb?style=for-the-badge" alt="API Docs"/></h2></summary>
+
+### `GET /` — Health Check
 
 ```bash
-# Start the FastAPI server
-python main.py
-# or
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+curl http://localhost:8000/
 ```
-
-The API will be available at `http://localhost:8000`.
-
-Interactive API docs: `http://localhost:8000/docs`
-
----
-
-## 📚 API Documentation
-
-### `GET /`
-Health check endpoint.
-
-**Response:**
 ```json
-{"message": "Financial Document Analyzer API is running"}
+{ "message": "Financial Document Analyzer API is running" }
 ```
 
 ---
 
-### `POST /analyze`
-Upload and analyze a financial document synchronously.
+### `POST /analyze` — Synchronous Analysis
 
-**Parameters:**
+Upload a financial PDF and receive a comprehensive AI-generated analysis.
+
 | Parameter | Type | Required | Description |
-|---|---|---|---|
+|:---|:---|:---:|:---|
 | `file` | File (PDF) | Yes | Financial document to analyze |
-| `query` | String | No | Custom analysis query (default: general analysis) |
+| `query` | String | No | Custom analysis query |
 
-**Example (curl):**
 ```bash
 curl -X POST http://localhost:8000/analyze \
   -F "file=@data/TSLA-Q2-2025-Update.pdf" \
   -F "query=What are Tesla's key financial metrics and growth outlook?"
 ```
 
-**Response:**
+<details>
+<summary><b>Response Schema</b></summary>
+
 ```json
 {
   "status": "success",
   "task_id": "uuid-string",
   "query": "What are Tesla's key financial metrics?",
-  "analysis": "Comprehensive analysis text...",
+  "analysis": "Comprehensive multi-agent analysis...",
   "file_processed": "TSLA-Q2-2025-Update.pdf"
 }
 ```
+</details>
 
 ---
 
-### `POST /analyze/async` *(Bonus — requires Redis + Celery)*
-Submit a document for asynchronous processing via queue.
+### `POST /analyze/async` — Queue-Based Analysis
+<sup>Bonus Feature — requires Redis + Celery</sup>
 
-**Parameters:** Same as `/analyze`
+Submit a document for background processing. Returns immediately with a `task_id`.
 
-**Response:**
+```bash
+curl -X POST http://localhost:8000/analyze/async \
+  -F "file=@data/TSLA-Q2-2025-Update.pdf"
+```
+
+<details>
+<summary><b>Response Schema</b></summary>
+
 ```json
 {
   "status": "queued",
@@ -252,13 +454,19 @@ Submit a document for asynchronous processing via queue.
   "message": "Document submitted for analysis. Poll /analysis/{task_id} for results."
 }
 ```
+</details>
 
 ---
 
-### `GET /analysis/{task_id}`
-Retrieve the result of a specific analysis.
+### `GET /analysis/{task_id}` — Retrieve Result
 
-**Response:**
+```bash
+curl http://localhost:8000/analysis/{task_id}
+```
+
+<details>
+<summary><b>Response Schema</b></summary>
+
 ```json
 {
   "task_id": "uuid-string",
@@ -271,13 +479,19 @@ Retrieve the result of a specific analysis.
   "completed_at": "2025-02-24 00:05:00"
 }
 ```
+</details>
 
 ---
 
-### `GET /analyses?skip=0&limit=20`
-List all past analysis results with pagination.
+### `GET /analyses` — List All Analyses
 
-**Response:**
+```bash
+curl "http://localhost:8000/analyses?skip=0&limit=20"
+```
+
+<details>
+<summary><b>Response Schema</b></summary>
+
 ```json
 {
   "count": 5,
@@ -293,70 +507,134 @@ List all past analysis results with pagination.
   ]
 }
 ```
+</details>
+
+</details>
 
 ---
 
-## ⭐ Bonus Features
+<details open>
+<summary><h2><img src="https://img.shields.io/badge/-BONUS%20FEATURES-a371f7?style=for-the-badge" alt="Bonus"/></h2></summary>
 
-### 1. Queue Worker Model (Celery + Redis)
+### 1 &mdash; Queue Worker Model
 
-For handling concurrent requests asynchronously:
+<table>
+<tr>
+<td width="120"><b>Stack</b></td>
+<td><img src="https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white"/> + <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white"/></td>
+</tr>
+<tr>
+<td><b>File</b></td>
+<td><code>celery_worker.py</code></td>
+</tr>
+<tr>
+<td><b>Endpoint</b></td>
+<td><code>POST /analyze/async</code></td>
+</tr>
+</table>
 
 ```bash
-# Start Redis (must be installed)
+# Terminal 1 — Start Redis
 redis-server
 
-# Start Celery worker (in a separate terminal)
+# Terminal 2 — Start Celery worker
 celery -A celery_worker worker --loglevel=info
 
-# Submit documents via the async endpoint
+# Terminal 3 — Submit via async endpoint
 curl -X POST http://localhost:8000/analyze/async \
   -F "file=@data/TSLA-Q2-2025-Update.pdf"
 ```
 
-The async flow:
-1. `POST /analyze/async` → saves document, queues a Celery task, returns `task_id`
-2. Celery worker picks up the task and runs the CrewAI pipeline
-3. Results are stored in the database
-4. `GET /analysis/{task_id}` → poll for results (status: pending → processing → completed)
-
-### 2. Database Integration (SQLAlchemy + SQLite)
-
-All analysis results are automatically persisted to a SQLite database:
-- **`POST /analyze`** — saves completed results to DB
-- **`GET /analysis/{task_id}`** — retrieves a specific analysis
-- **`GET /analyses`** — lists all past analyses with pagination
-- Schema includes: task_id, filename, query, status, analysis text, error, timestamps
+**Async Flow:**
+```
+POST /analyze/async  ──>  Save to DB (pending)  ──>  Queue Celery Task  ──>  Return task_id
+                                                            │
+                                    Celery Worker picks up task
+                                    Updates DB: pending → processing → completed
+                                                            │
+                          GET /analysis/{task_id}  <────  Poll for results
+```
 
 ---
 
-## 📁 Project Structure
+### 2 &mdash; Database Integration
+
+<table>
+<tr>
+<td width="120"><b>Stack</b></td>
+<td><img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white"/> + <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white"/></td>
+</tr>
+<tr>
+<td><b>File</b></td>
+<td><code>database.py</code></td>
+</tr>
+<tr>
+<td><b>Endpoints</b></td>
+<td><code>GET /analysis/{id}</code> · <code>GET /analyses</code></td>
+</tr>
+</table>
+
+**Schema:** `analysis_results`
+
+| Column | Type | Description |
+|:---|:---|:---|
+| `id` | Integer | Auto-increment primary key |
+| `task_id` | String(36) | Unique analysis identifier |
+| `filename` | String(255) | Uploaded document name |
+| `query` | Text | User's analysis query |
+| `status` | String(20) | `pending` / `processing` / `completed` / `failed` |
+| `analysis` | Text | Full analysis output |
+| `error` | Text | Error message (if failed) |
+| `created_at` | DateTime | Submission timestamp |
+| `completed_at` | DateTime | Completion timestamp |
+
+</details>
+
+---
+
+<details>
+<summary><h2><img src="https://img.shields.io/badge/-PROJECT%20STRUCTURE-8b949e?style=for-the-badge" alt="Structure"/></h2></summary>
 
 ```
 financial-document-analyzer/
-├── main.py              # FastAPI application with all endpoints
-├── agents.py            # CrewAI agent definitions (4 agents)
-├── task.py              # CrewAI task definitions (4 tasks)
-├── tools.py             # Custom tools (PDF reader, search, analysis)
-├── database.py          # SQLAlchemy models and DB session management
-├── celery_worker.py     # Celery async task worker
-├── requirements.txt     # Python dependencies
-├── .env.example         # Environment variable template
-├── data/                # PDF documents directory
+│
+├── main.py                 FastAPI application — all endpoints
+├── agents.py               CrewAI agent definitions (4 agents)
+├── task.py                 CrewAI task definitions (4 tasks)
+├── tools.py                Custom tools — PDF reader, search, analysis
+│
+├── database.py             SQLAlchemy models + session management
+├── celery_worker.py        Celery async task worker
+│
+├── requirements.txt        Python dependencies
+├── .env.example            Environment variable template
+├── .gitignore              Git ignore rules
+│
+├── data/
 │   └── TSLA-Q2-2025-Update.pdf
-└── outputs/             # Analysis output directory
+└── outputs/
 ```
+
+</details>
 
 ---
 
-## 🔧 Tech Stack
+<div align="center">
 
+<!-- Tech Stack Grid -->
 | Technology | Purpose |
-|---|---|
-| **CrewAI** | Multi-agent AI orchestration framework |
-| **FastAPI** | High-performance async API framework |
-| **Google Gemini** | Large Language Model for AI agents |
-| **LangChain** | LLM integration and document loading |
-| **SQLAlchemy** | ORM for database operations |
-| **Celery** | Distributed task queue for async processing |
-| **Redis** | Message broker for Celery |
+|:---:|:---|
+| <img src="https://img.shields.io/badge/CrewAI-1f6feb?style=flat-square" height="20"/> | Multi-agent AI orchestration framework |
+| <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" height="20"/> | High-performance async API framework |
+| <img src="https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=google&logoColor=white" height="20"/> | Large Language Model powering AI agents |
+| <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square" height="20"/> | Document loading + LLM integration layer |
+| <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square" height="20"/> | ORM for database operations |
+| <img src="https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white" height="20"/> | Distributed task queue for async processing |
+| <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" height="20"/> | Message broker for Celery workers |
+
+<br/>
+
+<!-- Animated Footer -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=120&section=footer&animation=fadeIn" width="100%"/>
+
+</div>
