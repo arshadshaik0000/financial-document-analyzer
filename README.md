@@ -3,10 +3,6 @@
 <!-- Animated Header -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=220&section=header&text=Financial%20Document%20Analyzer&fontSize=42&fontColor=58a6ff&fontAlignY=35&desc=AI-Powered%20Multi-Agent%20Financial%20Intelligence&descSize=16&descAlignY=55&descColor=8b949e&animation=fadeIn" width="100%"/>
 
-<!-- Typing Animation -->
-<a href="#">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=true&repeat=true&width=700&height=80&lines=Debug+Challenge+%7C+CrewAI+%2B+FastAPI+%2B+Gemini;12+Bugs+Squashed+%7C+All+Prompts+Rewritten;Bonus%3A+Celery+Queue+%2B+SQLite+Database" alt="Typing SVG" />
-</a>
 
 <!-- Tech Stack Badges -->
 <br/>
