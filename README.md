@@ -112,14 +112,16 @@ Upload PDF → Document Verifier → Financial Analyst → Investment Advisor �
 
 #### 11. `requirements.txt` — Missing dependencies
 ```diff
-+ python-dotenv==1.0.1
-+ langchain-google-genai==1.0.5
-+ langchain-community==0.0.38
-+ pypdf==4.2.0
-+ uvicorn==0.29.0
-+ python-multipart==0.0.9
++ python-dotenv
++ langchain-community
++ pypdf
++ uvicorn
++ python-multipart
++ sqlalchemy
++ celery
++ redis
 ```
-**Issue**: Several critical packages used in the code were not listed in requirements.
+**Issue**: Several critical packages used in the code were not listed in requirements. Also removed overly-pinned transitive dependencies that caused version conflicts with `crewai==0.130.0`.
 
 #### 12. `README.md` — Typo in install command
 ```diff
