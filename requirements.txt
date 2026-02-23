@@ -1,0 +1,24 @@
+# Core framework — keep crewai pinned as specified in assignment
+crewai==0.130.0
+crewai-tools==0.47.1
+
+# Web framework
+fastapi
+uvicorn
+python-multipart
+
+# Environment
+python-dotenv
+
+# LangChain (for document loading)
+langchain-community
+
+# PDF processing
+pypdf
+
+# Database (bonus feature)
+sqlalchemy
+
+# Queue worker (bonus feature)
+celery
+redis
